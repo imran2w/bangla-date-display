@@ -3,9 +3,9 @@ Contributors: imran2w
 Developer link: https://imran.link
 Tags: Bangla, Bangla Date, Bangla Calendar, Bangla Time, Hijri Date
 Requires at least: 3.0
-Tested up to: 7.1
-Stable tag: 10.1.0
-Requires PHP: 5.6
+Tested up to: 7.2
+Stable tag: 10.2.0
+Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -32,13 +32,19 @@ Displays Bangla, Gregorian and Hijri date, Archive Calendar, time, name of the d
 * Developer: [ALI IMRAN](https://facebook.com/imran2w)
 * E-Mail: imran4dev@gmail.com
 * Website: [imran.link](https://imran.link)
+* Time picker: [Flatpickr](https://flatpickr.js.org) v4.6.13 (MIT License), bundled in assets/vendor/flatpickr.
 
 
 == Changelog ==
+= 10.2.0 =
+* Added option to set custom Hijri month names (your preferred spelling).
+* Redesigned settings page with a live preview of the dates.
+* Added a dashboard widget showing today's Bangla, Gregorian and Hijri dates.
+* Settings page no longer loads files from external sites (Flatpickr is bundled, Gravatar image removed).
+
 = 10.1.0 =
 * Added option for Hijri date roll over time.
 * Ongoing improvements.
-* Compatible with WP 7.1
 
 = 10.0.0 =
 * Core features are rewritten in JS instead of PHP.

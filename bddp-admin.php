@@ -9,7 +9,10 @@ function bddp_options_page() {
 		<a href="#how_to_use" class="page-title-action">How to use?</a>
 		<hr class="wp-header-end">
 
-		<form method="post" action="options.php">
+		<div class="bddp-layout">
+		<div class="bddp-main">
+
+		<form id="bddp-settings-form" method="post" action="options.php">
 
 			<?php
 
@@ -34,6 +37,7 @@ function bddp_options_page() {
 					'last_word' => '1',
 					'hijri_adjust' => '0',
 					'hijri_change_at' => '00:00',
+					'hijri_months' => array(),
 					'cal_wgt' => '0' );
 			}
 	
@@ -149,6 +153,29 @@ function bddp_options_page() {
 							<p class="description">Time when the Hijri date should roll over. Default: 12:00 AM (midnight).</p>
 						</td>
 					</tr>
+					<tr>
+						<th scope="row"><label for="hijri_month_0">Hijri Month Names</label></th>
+						<td>
+							<fieldset>
+								<legend class="screen-reader-text"><span>Hijri Month Names</span></legend>
+								<div class="bddp-month-grid">
+								<?php
+									$hijri_month_labels = array( 'Muharram', 'Safar', 'Rabi al-Awwal', 'Rabi al-Thani', 'Jumada al-Awwal', 'Jumada al-Thani', 'Rajab', "Sha'ban", 'Ramadan', 'Shawwal', "Dhu al-Qa'dah", 'Dhu al-Hijjah' );
+									$custom_hijri_months = isset( $bddp_options['hijri_months'] ) && is_array( $bddp_options['hijri_months'] ) ? $bddp_options['hijri_months'] : array();
+									foreach ( Bangla_Date_Display::DEFAULT_HIJRI_MONTHS as $i => $default_name ) :
+										$field_id = 'hijri_month_' . $i;
+										$value = $custom_hijri_months[ $i ] ?? '';
+								?>
+									<label for="<?php echo esc_attr( $field_id ); ?>" class="bddp-month-field">
+										<span><?php echo esc_html( ( $i + 1 ) . '. ' . $hijri_month_labels[ $i ] ); ?></span>
+										<input id="<?php echo esc_attr( $field_id ); ?>" type="text" name="bddp_options[hijri_months][<?php echo (int) $i; ?>]" value="<?php echo esc_attr( $value ); ?>" placeholder="<?php echo esc_attr( $default_name ); ?>" maxlength="50">
+									</label>
+								<?php endforeach; ?>
+								</div>
+							</fieldset>
+							<p class="description">Use your preferred spelling for each Hijri month. Leave a field empty to use the default (shown in grey).</p>
+						</td>
+					</tr>
 				</tbody>
 			</table>
 			
@@ -236,23 +263,99 @@ function bddp_options_page() {
 			</div>
 		</div>
 
-		<a name="credits"></a>
-		<div class="postbox">
-			<h3 class="hndle" style="padding: 10px; margin: 0;"><span>Credits</span></h3>
-			<div class="inside">
-				<table class="form-table">
-					<tr valign="top">
-						<td style="width: 80px;">
-							<a href="https://facebook.com/imran2w" target="_blank"><img src="https://www.gravatar.com/avatar/<?php echo md5( "imran4dev@gmail.com" ); ?>" /></a>
-						</td>
-						<td>
-							<p>Developer: <a href="https://facebook.com/imran2w" target="_blank">ALI IMRAN</a><br/>Facebook: <a href="https://facebook.com/imran2w" target="_blank">https://facebook.com/imran2w</a><br/> E-Mail: <a href="mailto:imran4dev@gmail.com">imran4dev@gmail.com</a><br/> Web: <a href="https://imran.link" target="_blank">https://www.imran.link</a>
-							</p>
-						</td>
-					</tr>
-				</table>
+		</div><!-- .bddp-main -->
+
+		<div class="bddp-sidebar">
+
+			<div class="postbox" id="bddp-preview">
+				<h2 class="bddp-box-title">Live preview</h2>
+				<div class="inside">
+					<dl class="bddp-preview-list">
+						<dt>Bangla date</dt>
+						<dd data-preview="bangla">&hellip;</dd>
+						<dt>Gregorian date</dt>
+						<dd data-preview="gregorian">&hellip;</dd>
+						<dt>Hijri date</dt>
+						<dd data-preview="hijri">&hellip;</dd>
+						<dt>Day &amp; time</dt>
+						<dd data-preview="time">&hellip;</dd>
+						<dt>Season</dt>
+						<dd data-preview="season">&hellip;</dd>
+					</dl>
+					<p class="description">Updates as you change the settings. Click &ldquo;Save Changes&rdquo; to apply them to your site.</p>
+				</div>
 			</div>
-		</div>
+
+			<a name="more_plugins"></a>
+			<div class="postbox">
+				<h2 class="bddp-box-title">More plugins by the author</h2>
+				<div class="inside">
+					<ul style="margin: 0;">
+						<?php
+							// Static list: nothing is fetched from external sites.
+							$bddp_more_plugins = array(
+								array(
+									'name'        => 'Bangla Web Fonts',
+									'slug'        => 'bangla-web-fonts',
+									'description' => 'Embeds Bangla web fonts in your site for a beautiful view of Bangla text.',
+								),
+								array(
+									'name'        => 'Interactive Divisional Maps Bangladesh',
+									'slug'        => 'interactive-divisional-maps-bangladesh',
+									'description' => 'Display an interactive map of Bangladesh with 8 clickable divisional regions.',
+								),
+								array(
+									'name'        => 'Salat Times',
+									'slug'        => 'salat-times',
+									'description' => 'Displays a Salat (Namaz) timetable for any location worldwide, with a variety of calculation methods.',
+								),
+							);
+
+							foreach ( $bddp_more_plugins as $bddp_plugin ) :
+								$bddp_plugin_url = 'https://wordpress.org/plugins/' . $bddp_plugin['slug'] . '/';
+						?>
+							<li style="margin-bottom: 10px;">
+								<a href="<?php echo esc_url( $bddp_plugin_url ); ?>" target="_blank" rel="noopener noreferrer"><strong><?php echo esc_html( $bddp_plugin['name'] ); ?></strong></a><br>
+								<span class="description"><?php echo esc_html( $bddp_plugin['description'] ); ?></span>
+							</li>
+						<?php endforeach; ?>
+					</ul>
+				</div>
+			</div>
+
+			<a name="credits"></a>
+			<div class="card" style="max-width: 640px; margin-top: 16px; padding: 16px;">
+				<h2 style="margin-top: 0;">Author</h2>
+				<div style="display: flex; gap: 14px; align-items: center;">
+					<img src="https://secure.gravatar.com/avatar/87de18e8ced693947669071d67da6ae8ac3bd309c21ef9f2391e208695dfa074?s=72&amp;d=mm&amp;r=g" alt="Author avatar" width="72" height="72" style="border-radius: 50%;">
+					<div>
+						<p style="margin: 0 0 10px;">Built by ALI IMRAN.</p>
+						<p style="margin: 0; display: flex; align-items: center; gap: 12px;">
+							<a href="https://imran.link/" target="_blank" rel="noopener noreferrer" title="Website">
+								<span class="dashicons dashicons-admin-site-alt3" aria-hidden="true"></span>
+							</a>
+							<a href="https://profiles.wordpress.org/imran2w/" target="_blank" rel="noopener noreferrer" title="WordPress Profile">
+								<span class="dashicons dashicons-wordpress" aria-hidden="true"></span>
+							</a>
+							<a href="https://facebook.com/imran2w" target="_blank" rel="noopener noreferrer" title="Facebook">
+								<span class="dashicons dashicons-facebook" aria-hidden="true"></span>
+							</a>
+							<a href="https://www.linkedin.com/in/imran2w/" target="_blank" rel="noopener noreferrer" title="LinkedIn">
+								<span class="dashicons dashicons-linkedin" aria-hidden="true"></span>
+							</a>
+							<a href="https://github.com/imran2w" target="_blank" rel="noopener noreferrer" title="GitHub">
+								<span class="dashicons dashicons-editor-code" aria-hidden="true"></span>
+							</a>
+							<a href="mailto:imran4dev@gmail.com" title="Email">
+								<span class="dashicons dashicons-email-alt" aria-hidden="true"></span>
+							</a>
+						</p>
+					</div>
+				</div>
+			</div>
+
+		</div><!-- .bddp-sidebar -->
+		</div><!-- .bddp-layout -->
 
 	</div>
 
@@ -269,15 +372,21 @@ function bddp_options_page() {
 	function bddp_admin_enqueue_assets($current_admin_page) {
 		global $bddp_page_hook;
 
+		// Dashboard: only the stylesheet for the date widget (its script is enqueued when the widget renders).
+		if ( 'index.php' === $current_admin_page ) {
+			bddp_enqueue_admin_style();
+			return;
+		}
+
 		// CRITICAL CHECK: Only run if the current page handle matches our specific page hook
 		if ($current_admin_page !== $bddp_page_hook) {
 			return; 
 		}
 
-		// Enqueue Flatpickr CSS from CDN
-		wp_enqueue_style('flatpickr-css', 'https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css');
-		// Enqueue Flatpickr JS from CDN
-		wp_enqueue_script('flatpickr-js', 'https://cdn.jsdelivr.net/npm/flatpickr');
+		// Flatpickr (MIT) is bundled locally in assets/vendor/flatpickr.
+		$flatpickr_url = plugin_dir_url( __FILE__ ) . 'assets/vendor/flatpickr/';
+		wp_enqueue_style( 'bddp-flatpickr', $flatpickr_url . 'flatpickr.min.css', array(), '4.6.13' );
+		wp_enqueue_script( 'bddp-flatpickr', $flatpickr_url . 'flatpickr.min.js', array(), '4.6.13', false );
 
 		// Inject the inline initialization script to turn our input into a time picker
 		$custom_js = "
@@ -290,10 +399,53 @@ function bddp_options_page() {
 				});
 			});
 		";
-		wp_add_inline_script('flatpickr-js', $custom_js);
+		wp_add_inline_script( 'bddp-flatpickr', $custom_js );
+
+		// Live preview: reuses the front-end date script (registered by the main plugin class), fed with the form's current values.
+		wp_enqueue_script( 'bddp-admin-preview', plugin_dir_url( __FILE__ ) . 'assets/js/admin-preview.js', array( 'bddp-date-time' ), BDDP_VERSION, true );
+
+		// Two-column layout, month name fields and preview styles.
+		bddp_enqueue_admin_style();
 	}
 	// Hook into the standard admin asset manager
 	add_action('admin_enqueue_scripts', 'bddp_admin_enqueue_assets');
+
+	function bddp_enqueue_admin_style() {
+		wp_enqueue_style( 'bddp-admin', plugin_dir_url( __FILE__ ) . 'assets/css/admin.css', array(), BDDP_VERSION );
+	}
+
+	// Dashboard widget --------------------------------
+	add_action( 'wp_dashboard_setup', 'bddp_add_dashboard_widget' );
+	function bddp_add_dashboard_widget() {
+		wp_add_dashboard_widget( 'bddp_dashboard_widget', 'Bangla Date Display', 'bddp_render_dashboard_widget' );
+	}
+
+	// Today's dates with the saved settings, using the same markup as the shortcodes.
+	function bddp_render_dashboard_widget() {
+		$plugin = Bangla_Date_Display::instance();
+		// Shortcode render methods return markup with all attributes already escaped.
+		?>
+		<div class="bddp-dash">
+			<div class="bddp-dash-now">
+				<span class="bddp-dash-day"><?php echo $plugin->render_bangla_day(); ?></span>
+				<span class="bddp-dash-time"><?php echo $plugin->render_bangla_clock(); ?></span>
+			</div>
+			<div class="bddp-dash-season"><?php echo $plugin->render_bangla_season(); ?></div>
+			<ul class="bddp-dash-dates">
+				<li class="bddp-dash-bangla"><?php echo $plugin->render_bangla_date(); ?></li>
+				<li class="bddp-dash-gregorian"><?php echo $plugin->render_gregorian_date(); ?></li>
+				<li class="bddp-dash-hijri"><?php echo $plugin->render_hijri_date(); ?></li>
+			</ul>
+			<?php if ( current_user_can( 'manage_options' ) ) : ?>
+				<p class="bddp-dash-footer">
+					<a href="<?php echo esc_url( admin_url( 'options-general.php?page=bangla-date-display' ) ); ?>">Date settings</a>
+				</p>
+			<?php endif; ?>
+		</div>
+		<?php
+		// Keep the clock (and the date at midnight / Hijri roll-over) current while the dashboard is open.
+		wp_add_inline_script( 'bddp-date-time', 'setInterval(function () { new BanglaDateTime().init(); }, 30000);' );
+	}
 
 	// Register settings --------------------------------
 	add_action( 'admin_init', 'register_bddp_settings' );
@@ -353,6 +505,14 @@ function bddp_options_page() {
 			$hijri_change_at = '00:00';
 		}
 		$output['hijri_change_at'] = $hijri_change_at;
+
+		// Custom Hijri month names: 12 plain-text entries; empty means "use default".
+		$hijri_months = isset( $input['hijri_months'] ) && is_array( $input['hijri_months'] ) ? $input['hijri_months'] : array();
+		$output['hijri_months'] = array();
+		for ( $i = 0; $i < 12; $i++ ) {
+			$name = isset( $hijri_months[ $i ] ) && is_scalar( $hijri_months[ $i ] ) ? sanitize_text_field( (string) $hijri_months[ $i ] ) : '';
+			$output['hijri_months'][ $i ] = mb_substr( $name, 0, 50 );
+		}
 
 		return $output;
 	}

@@ -3,7 +3,8 @@ class BanglaDateTime {
         this.digits = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
         this.weekdays = ['রবিবার', 'সোমবার', 'মঙ্গলবার', 'বুধবার', 'বৃহস্পতিবার', 'শুক্রবার', 'শনিবার'];
         this.months = ['জানুয়ারি', 'ফেব্রুয়ারি', 'মার্চ', 'এপ্রিল', 'মে', 'জুন', 'জুলাই', 'আগস্ট', 'সেপ্টেম্বর', 'অক্টোবর', 'নভেম্বর', 'ডিসেম্বর'];
-        this.hijriMonths = ['মুহাররম', 'সফর', 'রবিউল আউয়াল', 'রবিউস সানি', 'জমাদিউল আউয়াল', 'জমাদিউস সানি', 'রজব', 'শাবান', 'রমজান', 'শাওয়াল', 'জিলকদ', 'জিলহজ'];
+        // Hijri month names come from PHP (Bangla_Date_Display::get_hijri_months) via an inline script.
+        this.hijriMonths = Array.isArray(window.bddpHijriMonths) ? window.bddpHijriMonths : [];
         this.banglaMonths = ['বৈশাখ', 'জ্যৈষ্ঠ', 'আষাঢ়', 'শ্রাবণ', 'ভাদ্র', 'আশ্বিন', 'কার্তিক', 'অগ্রহায়ণ', 'পৌষ', 'মাঘ', 'ফাল্গুন', 'চৈত্র'];
     }
 
@@ -226,7 +227,8 @@ class BanglaDateTime {
 
         const banglaDay = this.toBanglaNumber(day);
         const ordinal = showOrdinal ? this.getDayOrdinal(day) : '';
-        const banglaMonth = this.hijriMonths[monthIndex];
+        // Fall back to the month number if the names were not provided.
+        const banglaMonth = this.hijriMonths[monthIndex] || this.toBanglaNumber(monthIndex + 1);
         const era = includeEra ? ' হিজরি' : '';
         return `${banglaDay}${ordinal} ${banglaMonth}${separator}${this.toBanglaNumber(year)}${era}`;
     }

@@ -4,7 +4,8 @@ Plugin Name: Bangla Date Display
 Plugin URI: https://imran.link
 Description: Displays Bangla, Gregorian and Hijri date in bangla language via widgets and shortcodes! Options for displaying post/page's time, date, comment count, archive calendar etc in Bangla language.
 Author: ALI IMRAN
-Version: 10.1.0
+Version: 10.2.0
+Requires PHP: 7.4
 Author URI: https://imran.link
 */
 
@@ -16,11 +17,14 @@ This program is free software; you can redistribute it and/or modify it under th
 
 defined( 'ABSPATH' ) or die( 'Stop! You can not do this!' );
 
-define( 'BDDP_VERSION', '10.1.0' );
+define( 'BDDP_VERSION', '10.2.0' );
 
 require __DIR__ . '/ajax-archive-calendar.php';
 
 class Bangla_Date_Display {
+
+	/** Default Bangla spellings of the Hijri months (Muharram … Dhul Hijjah). */
+	public const DEFAULT_HIJRI_MONTHS = [ 'মুহাররম', 'সফর', 'রবিউল আউয়াল', 'রবিউস সানি', 'জমাদিউল আউয়াল', 'জমাদিউস সানি', 'রজব', 'শাবান', 'রমজান', 'শাওয়াল', 'জিলকদ', 'জিলহজ' ];
 
 	private static ?self $instance = null;
 	private array $options;
@@ -39,6 +43,7 @@ class Bangla_Date_Display {
 			'last_word' => '1',
 			'hijri_adjust' => '0',
 			'hijri_change_at' => '00:00',
+			'hijri_months' => [],
 		];
 		$raw = get_option( 'bddp_options', $defaults );
 		$this->options = is_array( $raw ) ? $raw : $defaults;
@@ -63,6 +68,7 @@ class Bangla_Date_Display {
 		add_shortcode( 'hijri_date',     [ $this, 'render_hijri_date' ] );
 
 		add_action( 'wp_enqueue_scripts', [ $this, 'enqueue_scripts' ] );
+		add_action( 'admin_enqueue_scripts', [ $this, 'enqueue_scripts' ] ); // settings preview and dashboard widget
 		add_filter( 'plugin_action_links_' . plugin_basename( __FILE__ ), [ $this, 'action_links' ] );
 
 		if ( ! is_admin() || wp_doing_ajax() ) {
@@ -138,6 +144,22 @@ class Bangla_Date_Display {
 		return '<span class="bangla-hijri-date" data-calendar="' . esc_attr( $hijri_calendar ) . '" data-adjust="' . esc_attr( $hijri_adjust ) . '" data-change-at="' . esc_attr( $hijri_change_at ) . '" data-separator="' . esc_attr( $separator ) . '" data-ord-suffix="' . esc_attr( $ord_suffix ) . '" data-last-word="' . esc_attr( $last_word ) . '"></span>';
 	}
 
+	/**
+	 * Hijri month names to display: the user's custom spelling where set, otherwise the default.
+	 *
+	 * @return string[] 12 month names, Muharram first.
+	 */
+	public function get_hijri_months(): array {
+		$custom = $this->options['hijri_months'] ?? [];
+		$custom = is_array( $custom ) ? $custom : [];
+		$months = [];
+		foreach ( self::DEFAULT_HIJRI_MONTHS as $i => $default ) {
+			$name = isset( $custom[ $i ] ) ? trim( (string) $custom[ $i ] ) : '';
+			$months[] = '' !== $name ? $name : $default;
+		}
+		return $months;
+	}
+
 	public function enqueue_scripts(): void {
 		wp_register_script(
 			'bddp-date-time',
@@ -145,6 +167,13 @@ class Bangla_Date_Display {
 			[],
 			BDDP_VERSION,
 			true
+		);
+
+		// Hijri month names (custom spelling merged over the defaults), the only source of these names for the script.
+		wp_add_inline_script(
+			'bddp-date-time',
+			'var bddpHijriMonths = ' . wp_json_encode( $this->get_hijri_months(), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG ) . ';',
+			'before'
 		);
 	}
 
