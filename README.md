@@ -1,17 +1,21 @@
+<p align="center">
+  <img src=".wordpress-org/banner-772x250.jpg" alt="Bangla Date Display">
+</p>
+
 # Bangla Date Display
 
 A WordPress plugin that shows the Bangla, Gregorian and Hijri dates, the time, the day and the season in Bangla. It also adds a Bangla archive calendar, and can show your posts' dates and comment counts in Bangla.
 
 [![WordPress plugin](https://img.shields.io/badge/WordPress.org-bangla--date--display-21759b?logo=wordpress)](https://wordpress.org/plugins/bangla-date-display/)
-![Version](https://img.shields.io/badge/version-10.2.0-blue)
+![Version](https://img.shields.io/badge/version-10.2.1-blue)
 ![WordPress](https://img.shields.io/badge/WordPress-5.3%2B-21759b)
 ![PHP](https://img.shields.io/badge/PHP-7.4%2B-777bb4)
 ![License](https://img.shields.io/badge/license-GPLv2%2B-green)
 
 <p align="center">
-  <img src="screenshot-1.png" alt="The Bangla Date Display widget" width="330">
+  <img src=".wordpress-org/screenshot-1.png" alt="The Bangla Date Display widget" width="330">
   &nbsp;&nbsp;
-  <img src="screenshot-3.png" alt="The archive calendar in Bangla" width="330">
+  <img src=".wordpress-org/screenshot-3.png" alt="The archive calendar in Bangla" width="330">
 </p>
 
 ## Features
@@ -71,13 +75,13 @@ In a theme template:
 ```
 
 <p align="center">
-  <img src="screenshot-2.png" alt="What each shortcode shows" width="560">
+  <img src=".wordpress-org/screenshot-2.png" alt="What each shortcode shows" width="560">
 </p>
 
 ## Settings
 
 <p align="center">
-  <img src="screenshot-4.png" alt="The settings page with a live preview" width="760">
+  <img src=".wordpress-org/screenshot-4.png" alt="The settings page with a live preview" width="760">
 </p>
 
 | Setting | What it does |
@@ -91,6 +95,12 @@ In a theme template:
 | Date separator | Comma or space |
 | More options | Ordinal suffix and the closing word |
 
+The plugin also adds a **dashboard widget** with today's Bangla, Gregorian and Hijri dates:
+
+<p align="center">
+  <img src=".wordpress-org/screenshot-5.png" alt="The dashboard widget with today's three dates" width="420">
+</p>
+
 ## Project structure
 
 ```text
@@ -102,7 +112,11 @@ uninstall.php               Removes the plugin's options when it is deleted
 assets/js/date-time.js      Works out the dates and time in the browser
 assets/js/calendar.js       Archive calendar
 assets/js/admin-preview.js  Live preview on the settings page
+assets/css/admin.css        Settings page styles
+assets/css/calendar.css     Archive calendar styles
 assets/vendor/flatpickr/    Time picker for the settings page (MIT)
+.wordpress-org/             Banner, icons and screenshots for WordPress.org
+.github/workflows/          Deploy to WordPress.org, and sync readme.txt
 ```
 
 There is no build step: the files in this repository are the files that run.
@@ -118,7 +132,12 @@ Bug reports and pull requests are welcome. Please describe the steps to reproduc
 
 ## Changelog
 
-See [readme.txt](readme.txt#changelog) for the full history. The latest release:
+See [readme.txt](readme.txt) for the full history. The latest releases:
+
+**10.2.1**
+
+- Updated screenshots and readme.
+- Shorter settings page title.
 
 **10.2.0**
 
