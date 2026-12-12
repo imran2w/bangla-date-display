@@ -1,46 +1,96 @@
 === Bangla Date Display ===
 Contributors: imran2w
-Developer link: https://imran.link
-Tags: Bangla, Bangla Date, Bangla Calendar, Bangla Time, Hijri Date
-Requires at least: 3.0
+Donate link: https://imran.link/
+Tags: bangla, bangla date, bangla calendar, hijri date, archive calendar
+Requires at least: 5.3
 Tested up to: 7.2
-Stable tag: 10.2.0
+Stable tag: 10.2.1
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Displays Bangla, Gregorian & Hijri date and Archive Calendar in bangla language via widgets and shortcodes!
+Show Bangla, Gregorian and Hijri dates, time, day and season in Bangla, plus an archive calendar, with widgets and shortcodes.
 
+== Description ==
 
-== Description == 
-Displays Bangla, Gregorian and Hijri date, Archive Calendar, time, name of the day, name of the current season, and more in Bangla language. Options are also available for displaying post/page default (English) date, time, comment count, and numbers in Bangla language.
+Bangla Date Display shows today's date from the Bangla calendar (Bangladesh or India), the Gregorian date and the Hijri date, the time, the name of the day and the current season, all in Bangla. It also adds an archive calendar in Bangla or English, and can show your posts' dates, times and comment counts in Bangla.
 
-= Usage =
-- Install and activate the plugin.
-- Navigate to: Settings -> Bangla Date Display.
-- Use widgets or shortcodes.
+The dates are worked out in the visitor's browser, so they stay correct on sites that use page caching.
 
 = Features =
-- Bangla date (Bangladesh and India).
-- Hijri Date.
-- Gregorian date.
-- Bangla day, time and current season name.
-- Advanced bangla archive calendar widget.
-- Options for displaying post/page's default (english) time, date, comment count etc in bangla language.
+
+* **Bangla date:** the Bangladesh calendar (revised) or the Indian (West Bengal) calendar.
+* **Hijri date:** Umm al-Qura (Saudi Arabia), tabular (astronomical) or civil calendar. Move it by up to 3 days to match the local moon sighting, choose the time of day it changes, and use your own spelling of the month names.
+* **Gregorian date** in Bangla.
+* **Time, day and season** in Bangla.
+* **Archive calendar** widget and shortcode, in Bangla or English, to browse posts by date.
+* **Your posts in Bangla:** show post, page and comment dates and times, and comment counts, in Bangla.
+* **Date style:** comma or space between parts, ordinal suffix (১লা, ২রা) and the last word (খ্রিস্টাব্দ, বঙ্গাব্দ, হিজরি).
+* **Live preview** on the settings page, and a dashboard widget with today's three dates.
+* Nothing is loaded from other sites on your visitors' pages.
+
+= Shortcodes =
+
+* `[bangla_date]` – the Bangla date.
+* `[gregorian_date]` – the Gregorian date in Bangla. The old `[english_date]` still works.
+* `[hijri_date]` – the Hijri date in Bangla.
+* `[bangla_day]` – the name of the day.
+* `[bangla_time]` – the current time.
+* `[bangla_season]` – the current season.
+* `[ajax_calendar]` – the archive calendar. Options: `language` (`bn` or `en`, default `en`) and `start_year` (the first year in the list, default 10 years ago). Example: `[ajax_calendar language="bn" start_year="2020"]`
+
+In a theme template, use `do_shortcode()`, for example: `<?php echo do_shortcode( '[bangla_date]' ); ?>`
+
+= Widgets =
+
+* **Bangla Date Display** – choose any of the day, time, Gregorian, Hijri and Bangla dates and the season.
+* **Ajax Archive Calendar** – the archive calendar, with a title, language and start year.
 
 = Credits =
-* Developer: [ALI IMRAN](https://facebook.com/imran2w)
-* E-Mail: imran4dev@gmail.com
-* Website: [imran.link](https://imran.link)
-* Time picker: [Flatpickr](https://flatpickr.js.org) v4.6.13 (MIT License), bundled in assets/vendor/flatpickr.
 
+* Developer: [ALI IMRAN](https://imran.link/)
+* E-mail: imran4dev@gmail.com
+* Time picker on the settings page: [Flatpickr](https://flatpickr.js.org) 4.6.13 (MIT License), included with the plugin.
+
+== Installation ==
+
+1. In your dashboard go to Plugins > Add New, search for "Bangla Date Display", then install and activate it.
+2. Go to Settings > Bangla Date Display to choose the calendars and the date style.
+3. Add the widgets in Appearance > Widgets, or use the shortcodes.
+
+== Frequently Asked Questions ==
+
+= The Hijri date is a day off. =
+
+The start of a Hijri month depends on the moon being sighted, which differs between countries. In Settings > Bangla Date Display, use "Adjust Hijri Date" to move it by up to 3 days.
+
+= Which Bangla calendar should I choose? =
+
+"Bangladesh" follows the revised calendar used in Bangladesh, where Pohela Boishakh is always 14 April. "India" follows the calendar used in West Bengal.
+
+= Will the date be wrong on a cached page? =
+
+No. The dates and time are filled in by the visitor's browser, so a cached page still shows today's date.
+
+= How do I show my posts' dates in Bangla? =
+
+In Settings > Bangla Date Display, tick "Show post/page/comment's date and time in Bangla language". The comment count has its own tick box.
+
+== Screenshots ==
+
+1. The Bangla Date Display widget: day and time, Gregorian, Hijri and Bangla dates, and the season.
+2. What each shortcode shows.
+3. The archive calendar in Bangla. Days with posts are links.
+4. Settings > Bangla Date Display, with the live preview.
+5. The dashboard widget with today's three dates.
 
 == Changelog ==
+
 = 10.2.0 =
 * Added option to set custom Hijri month names (your preferred spelling).
 * Redesigned settings page with a live preview of the dates.
 * Added a dashboard widget showing today's Bangla, Gregorian and Hijri dates.
-* Settings page no longer loads files from external sites (Flatpickr is bundled, Gravatar image removed).
+* The time picker (Flatpickr) is now included with the plugin instead of being loaded from another site.
 
 = 10.1.0 =
 * Added option for Hijri date roll over time.
@@ -57,71 +107,3 @@ Displays Bangla, Gregorian and Hijri date, Archive Calendar, time, name of the d
 
 = 1.0 - 9.4 =
 * Many changes and improvements.
-
-== Installation ==
-
-* Method#1:
-1. Navigate to: Plugins -> Add new -> Search.
-2. Search for "Bangla Date Display".
-3. Install and activate plugin.
-4. Go to: Settings -> Bangla Date Display.
-
-* Method#2:
-1. Download plugin (zip file).
-2. Upload and install.
-3. Activate plugin.
-4. Go to: Settings -> Bangla Date Display.
-
-
-== Frequently Asked Questions ==
-
-= How does it work? =
-Use these shortcodes in your blog post/page:
-
-* Show current date from bangla calendar: [bangla_date]
-
-* Show english date in bangla language: [gregorian_date]
-
-* Show hijri date in bangla language: [hijri_date]
-
-* Show name of the day: [bangla_day]
-
-* Show current time: [bangla_time]
-
-* Show name of the current season:  [bangla_season]
-
-* Show Archive Calendar: [ajax_calendar start_year="2026" language="bn"]
-
-
-Or, Use these PHP codes in your theme's sidebar or template file:
-
-* Show current date from bangla calendar: 
-< ?php echo do_shortcode('[bangla_date]'); ?>
-
-* Show english date in bangla language: 
-< ?php echo do_shortcode('[gregorian_date]'); ?>
-
-* Show hijri date in bangla language: 
-< ?php echo do_shortcode('[hijri_date]'); ?>
-
-* Show name of the day: 
-< ?php echo do_shortcode('[bangla_day]'); ?>
-
-* Show current time:
- < ?php echo do_shortcode('[bangla_time]'); ?>
- 
-* Show name of the current season:
-< ?php echo do_shortcode('[bangla_season]'); ?>
-
-* Show Archive Calendar:
-< ?php echo do_shortcode('[ajax_calendar start_year="2026" language="bn"]'); ?>
-
-= Is it customizable? =
-Yes! This plugin is almost fully customizable! After installation and activation, go to "Settings -> Bangla Date Display" for plugin settings.
-
-
-== Screenshots ==
-1. Main Widget.
-2. Time and Date.
-3. Advanced Archive Calendar Widget.
-4. Settings Page.

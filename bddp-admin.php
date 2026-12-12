@@ -5,7 +5,7 @@ defined( 'ABSPATH' )or die( 'Stop! You can not do this!' );
 function bddp_options_page() {
 	?>
 	<div class="wrap">
-		<h1 class="wp-heading-inline">Bangla Date Display Settings</h1>
+		<h1 class="wp-heading-inline">Bangla Date Display</h1>
 		<a href="#how_to_use" class="page-title-action">How to use?</a>
 		<hr class="wp-header-end">
 
